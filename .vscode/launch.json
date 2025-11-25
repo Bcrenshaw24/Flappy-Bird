@@ -12,7 +12,7 @@
             "program": "agent.py",
             "console": "integratedTerminal",
             "args": [ 
-                "cartpole1"
+                "cartpole1", "--render"
             ]
         },
         {
@@ -22,7 +22,7 @@
             "program": "agent.py",
             "console": "integratedTerminal",
             "args": [ 
-                "flappybird1"
+                "flappybird1", "--train"
             ]
         }
     ]

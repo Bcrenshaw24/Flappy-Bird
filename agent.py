@@ -183,7 +183,7 @@ class Agent:
         for x in range(len(mean_rewards)): 
             mean_rewards[x] = np.mean(rewards_per_episode[max(0, x-99):x+1])
         plt.subplot(121)
-        plt.ylabel("Rewards")
+        plt.ylabel("Average Reward (100 eps)")
         plt.plot(mean_rewards)
         
         plt.subplot(122)
@@ -202,11 +202,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train or test model")
     parser.add_argument('hyperparameters', help='')
     parser.add_argument('--train', action='store_true', help='Training mode')
+    parser.add_argument('--render', action='store_true', help='Render the environment')
     args = parser.parse_args()
 
     dql = Agent(args.hyperparameters)
 
-    if args.train:
+    if args.train and args.render:
+        dql.run(is_training=True, is_rendering=True)
+    elif args.train:
         dql.run(is_training=True, is_rendering=False)
     else:
         dql.run(is_training=False, is_rendering=True)
